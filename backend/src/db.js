@@ -19,7 +19,7 @@ export function openDb(file = resolve(DATA_DIR, 'avyrenza.db')) {
       nome TEXT NOT NULL,
       login TEXT NOT NULL UNIQUE,
       senha_hash TEXT NOT NULL,
-      perfil TEXT NOT NULL DEFAULT 'TECNICO'
+      perfil TEXT NOT NULL DEFAULT 'TECNICO' CHECK (perfil IN ('ADMIN', 'TECNICO', 'ATENDENTE'))
     );
 
     CREATE TABLE IF NOT EXISTS sessoes (
@@ -49,9 +49,9 @@ export function openDb(file = resolve(DATA_DIR, 'avyrenza.db')) {
       numero_serie TEXT,
       defeito TEXT NOT NULL,
       diagnostico TEXT,
-      prioridade TEXT NOT NULL DEFAULT 'NORMAL',
+      prioridade TEXT NOT NULL DEFAULT 'NORMAL' CHECK (prioridade IN ('BAIXA', 'NORMAL', 'ALTA', 'URGENTE')),
       status TEXT NOT NULL DEFAULT 'RECEBIDO',
-      valor_centavos INTEGER NOT NULL DEFAULT 0,
+      valor_centavos INTEGER NOT NULL DEFAULT 0 CHECK (valor_centavos >= 0),
       tecnico_id INTEGER REFERENCES usuarios(id),
       criado_em TEXT NOT NULL DEFAULT (datetime('now')),
       atualizado_em TEXT NOT NULL DEFAULT (datetime('now'))

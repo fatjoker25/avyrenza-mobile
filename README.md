@@ -7,8 +7,10 @@ O repositório contém as duas partes do projeto interdisciplinar:
 ```
 backend/   Avyrenza API — REST em Node.js (Express) + SQLite
 android/   Aplicativo Android — Kotlin, Jetpack Compose, Retrofit, DataStore, Coil
-docs/      capturas de tela e material da documentação
+docs/      documentação (template oficial preenchido), capturas de tela e diagramas
 ```
+
+**Documentação do Trabalho Interdisciplinar:** [docs/Avyrenza-Trabalho-Interdisciplinar.pdf](docs/Avyrenza-Trabalho-Interdisciplinar.pdf) (template oficial, seções 1 a 12). Scripts SQL em `backend/sql/`.
 
 <p>
   <img src="docs/screenshots/01-login.png" width="180">

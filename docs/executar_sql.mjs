@@ -1,0 +1,12 @@
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, writeFileSync } from 'node:fs';
+const dir = process.argv[2];
+const db = new DatabaseSync(':memory:');
+db.exec(readFileSync(dir + '/01-esquema.sql', 'utf8'));
+db.exec(readFileSync(dir + '/02-carga.sql', 'utf8'));
+const out = {};
+for (const t of ['usuarios','sessoes','clientes','ordens','historico','fotos']) out[t] = db.prepare(`SELECT * FROM ${t}`).all();
+const qs = readFileSync(dir + '/03-consultas.sql', 'utf8').split(/\n(?=-- C\d)/).map(b => b.trim()).filter(Boolean);
+out.consultas = qs.map(b => { const [titulo, ...sql] = b.split('\n'); const s = sql.join('\n'); return { titulo: titulo.replace(/^-- /,''), sql: s, rows: db.prepare(s.replace(/;\s*$/,'')).all() }; });
+writeFileSync(process.argv[3], JSON.stringify(out, null, 1));
+for (const c of out.consultas) console.log(c.titulo.slice(0,40), c.rows.length);
