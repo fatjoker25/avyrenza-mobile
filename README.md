@@ -2,12 +2,6 @@
 
 Aplicativo Android (Kotlin + Jetpack Compose) para gestão de assistência técnica: clientes, ordens de serviço, status, orçamento e fotos do equipamento pela câmera. Consome a API REST da pasta `backend/`.
 
-<p>
-  <img src="docs/screenshots/01-login.png" width="180">
-  <img src="docs/screenshots/03-painel.png" width="180">
-  <img src="docs/screenshots/06-os-detalhe.png" width="180">
-</p>
-
 ## Como executar
 
 **1. API** (requer Node.js 22.13+)
