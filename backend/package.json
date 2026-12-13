@@ -1,0 +1,20 @@
+{
+  "name": "avyrenza-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST compacta do Avyrenza (assistência técnica): clientes, ordens de serviço, status, histórico e fotos.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js"
+  },
+  "dependencies": {
+    "cors": "2.8.5",
+    "express": "4.21.2"
+  }
+}
